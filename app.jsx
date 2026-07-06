@@ -43,6 +43,9 @@ function App() {
   // プレビューのスケール管理用
   const [previewScale, setPreviewScale] = useState(1);
 
+  // 消費税(10%)の手入力上書き（空＝自動計算）
+  const [tax10Override, setTax10Override] = useState('');
+
   // 免税事業者かどうかの判定用フラグ
   const isTaxExempt = basicInfo.businessType === 'tax-exempt';
 
@@ -276,7 +279,11 @@ function App() {
     }
   });
 
-  const tax10 = Math.floor(subtotal10 * 0.1);
+  const tax10Auto = Math.floor(subtotal10 * 0.1);
+  // 手入力があればそれを優先（1円ズレ等の微調整用）。空なら自動計算。
+  const tax10 = (subtotal10 > 0 && String(tax10Override).trim() !== '')
+    ? (Number(String(tax10Override).replace(/,/g, '')) || 0)
+    : tax10Auto;
   const tax8 = Math.floor(subtotal8 * 0.08);
 
   const subtotal = subtotal10 + subtotal8 + subtotal0;
@@ -781,6 +788,42 @@ function App() {
               <Plus size={16} /> 立替費を追加
             </button>
           </div>
+
+          {!isTaxExempt && subtotal10 > 0 && (
+            <div className="mt-6 pt-4 border-t border-gray-100">
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-1">
+                消費税(10%)の調整 <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded leading-none">任意</span>
+              </label>
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="relative">
+                  <span className="absolute left-2 top-2.5 text-gray-500 text-sm">¥</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={tax10Override}
+                    placeholder={formatCurrency(tax10Auto)}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/[^0-9]/g, '');
+                      setTax10Override(raw ? new Intl.NumberFormat('ja-JP').format(Number(raw)) : '');
+                    }}
+                    className="w-40 p-2 pl-6 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-400"
+                  />
+                </div>
+                {String(tax10Override).trim() !== '' && (
+                  <button
+                    type="button"
+                    onClick={() => setTax10Override('')}
+                    className="text-sm text-blue-600 hover:text-blue-800 underline"
+                  >
+                    自動計算に戻す
+                  </button>
+                )}
+              </div>
+              <p className="text-xs text-gray-500 mt-1">
+                通常は自動計算（現在: ￥{formatCurrency(tax10Auto)}）のままでOKです。契約金額との1円ズレ等がある場合のみ、この欄に消費税(10%)を手入力すると上書きできます（例: 9,091 → 9,090）。空欄にすると自動計算に戻ります。
+              </p>
+            </div>
+          )}
         </div>
 
         {/* 3. 振込先・備考ブロック（100%幅 2列構成） */}
