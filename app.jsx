@@ -84,8 +84,8 @@ function App() {
 
     if (!basicInfo.accountNameKana.trim()) {
       e.accountNameKana = "口座名義（カナ）を入力してください。";
-    } else if (!/^[ァ-ヶー・\s　]+$/.test(basicInfo.accountNameKana)) {
-      e.accountNameKana = "口座名義（カナ）は全角カタカナで入力してください。";
+    } else if (!/^[ァ-ヶー・（）()．.／\/、,．\-－\s　]+$/.test(basicInfo.accountNameKana)) {
+      e.accountNameKana = "口座名義（カナ）は全角カタカナ・記号で入力してください。";
     }
 
     if (basicInfo.businessType === 'qualified') {
