@@ -75,7 +75,7 @@ function App() {
     if (!basicInfo.accountNumber.trim()) {
       e.accountNumber = "口座番号を入力してください。";
     } else if (!/^\d{7}$/.test(basicInfo.accountNumber)) {
-      e.accountNumber = "口座番号は7桁の数字で入力してください。";
+      e.accountNumber = "口座番号は7桁で入力してください。ゆうちょ・地方銀行などで6桁以下の場合は、先頭に0を足して7桁にしてください（例：123456 → 0123456）。";
     }
 
     if (!basicInfo.accountName.trim()) {
