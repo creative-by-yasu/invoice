@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空は、足もとにもある。— 鈴木康裕 写真</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C141E;
+  --ink-2:#121C28;
+  --paper:#ECEEE9;
+  --mist:#7C8A99;
+  --gold:#D3A34A;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",YuMincho,"MS PMincho",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --gut:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mincho);
+  font-feature-settings:"palt" 1;
+  overflow-x:hidden;
+}
+picture{display:block}
+.stage-media picture{width:100%;height:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- progress ---------- */
+.rule{position:fixed;top:0;left:0;height:1px;width:0;background:var(--gold);z-index:60;opacity:.75}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:22px var(--gut);
+  font-size:13px;letter-spacing:.14em;
+  transition:color .6s ease;
+  pointer-events:none;
+}
+.nav a{pointer-events:auto;text-decoration:none}
+.nav-name{font-size:14px;letter-spacing:.22em}
+.nav-links{display:flex;gap:clamp(14px,3vw,34px);font-family:var(--gothic);font-size:12px;letter-spacing:.18em}
+.nav-links a{opacity:.72;transition:opacity .3s}
+.nav-links a:hover,.nav-links a:focus-visible{opacity:1}
+
+/* ---------- hero ---------- */
+.hero{height:230vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.stage-media{position:absolute;inset:-6%;will-change:transform}
+.stage-media img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,20,30,.55) 0%,rgba(12,20,30,.05) 38%,rgba(12,20,30,.72) 100%);
+}
+.stage-copy{
+  position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(70px,14vh,150px);
+}
+.kicker{
+  font-family:var(--gothic);font-size:11px;letter-spacing:.42em;color:var(--gold);
+  margin:0 0 18px;
+}
+.headline{
+  margin:0;font-weight:400;
+  font-size:clamp(34px,7.2vw,86px);
+  line-height:1.26;letter-spacing:.06em;
+  text-shadow:0 2px 40px rgba(0,0,0,.45);
+}
+.headline em{font-style:normal;display:block}
+.hero-note{
+  position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(70px,14vh,150px);
+  font-size:clamp(15px,2.4vw,22px);letter-spacing:.1em;line-height:1.9;
+  opacity:0;transform:translateY(14px);color:var(--paper);
+}
+.hero-note span{display:block;font-family:var(--gothic);font-size:12px;letter-spacing:.2em;color:var(--mist);margin-top:12px}
+.scroll-hint{
+  position:absolute;z-index:3;right:var(--gut);bottom:clamp(70px,14vh,150px);
+  writing-mode:vertical-rl;font-family:var(--gothic);font-size:11px;letter-spacing:.3em;color:var(--mist);
+}
+
+/* ---------- statement ---------- */
+.statement{padding:clamp(90px,16vh,190px) var(--gut) clamp(70px,12vh,140px)}
+.statement p{
+  max-width:30em;margin:0 0 1.9em;
+  font-size:clamp(16px,2.1vw,20px);line-height:2.25;letter-spacing:.09em;
+}
+.statement p:last-child{margin-bottom:0;color:var(--mist)}
+
+/* ---------- works ---------- */
+.works{padding-bottom:clamp(60px,10vh,120px)}
+.plate{margin:clamp(70px,13vh,170px) 0;padding:0 var(--gut)}
+.plate--full{padding:0}
+.plate--right{width:64%;margin-left:auto;margin-right:0;padding-right:var(--gut);padding-left:0}
+.plate--left{width:54%;padding-left:var(--gut);padding-right:0}
+.plate--center{width:46%;margin-left:auto;margin-right:auto;padding:0}
+.frame{overflow:hidden;clip-path:inset(9% 0 9% 0);opacity:0;transition:clip-path 1.15s cubic-bezier(.19,1,.22,1),opacity 1.15s cubic-bezier(.19,1,.22,1)}
+.frame img{width:100%;height:auto;will-change:transform}
+.plate.seen .frame{clip-path:inset(0 0 0 0);opacity:1}
+.cap{display:flex;gap:18px;align-items:baseline;margin-top:16px;opacity:0;transform:translateY(10px);transition:opacity .8s .35s ease,transform .8s .35s ease}
+.plate--full .cap{padding:0 var(--gut)}
+.plate.seen .cap{opacity:1;transform:none}
+.cap h2{margin:0;font-weight:400;font-size:clamp(15px,1.9vw,19px);letter-spacing:.11em}
+.cap p{margin:0;font-family:var(--gothic);font-size:12px;letter-spacing:.1em;color:var(--mist);line-height:1.8}
+
+/* ---------- about ---------- */
+.about{
+  background:var(--ink-2);
+  padding:clamp(90px,16vh,180px) var(--gut);
+}
+.about-grid{display:grid;grid-template-columns:1fr;gap:clamp(34px,5vw,64px);max-width:1100px}
+.about-lede{font-size:clamp(19px,3.4vw,32px);line-height:1.85;letter-spacing:.07em;margin:0;max-width:22em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(26px,4vw,50px);margin:0}
+.facts div{border-top:1px solid rgba(236,238,233,.16);padding-top:14px}
+.facts dt{font-family:var(--gothic);font-size:11px;letter-spacing:.24em;color:var(--gold);margin-bottom:9px}
+.facts dd{margin:0;font-size:15px;line-height:2;letter-spacing:.08em}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(90px,16vh,180px) var(--gut) 0;text-align:left}
+.contact h2{margin:0 0 26px;font-weight:400;font-size:clamp(26px,5vw,48px);letter-spacing:.08em;line-height:1.5}
+.contact p{margin:0 0 34px;max-width:26em;line-height:2.1;letter-spacing:.08em;color:var(--mist);font-size:15px}
+.mail{
+  display:inline-block;text-decoration:none;font-size:clamp(17px,2.6vw,24px);letter-spacing:.1em;
+  border-bottom:1px solid var(--gold);padding-bottom:6px;transition:color .35s,border-color .35s;
+}
+.mail:hover,.mail:focus-visible{color:var(--gold)}
+.foot{
+  margin-top:clamp(80px,14vh,160px);padding:24px var(--gut);
+  border-top:1px solid rgba(236,238,233,.12);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-family:var(--gothic);font-size:11px;letter-spacing:.16em;color:var(--mist);
+}
+.foot{margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut) * -1)}
+
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+@media (max-width:820px){
+  .hero{height:200vh}
+  .plate--right,.plate--left,.plate--center{width:100%;padding-left:var(--gut);padding-right:var(--gut)}
+  .plate--full{padding:0}
+  .scroll-hint{display:none}
+  .nav-links{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .frame{clip-path:none;opacity:1;transition:none}
+  .cap{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rule" id="rule"></div>
+
+<nav class="nav">
+  <a class="nav-name" href="#top">鈴木康裕</a>
+  <div class="nav-links">
+    <a href="#works">作品</a>
+    <a href="#about">撮る人</a>
+    <a href="#contact">依頼</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage">
+    <div class="stage-media" id="stageMedia">
+      <picture><source type="image/webp" srcset="images/hero-puddle-sky-800.webp 800w, images/hero-puddle-sky-1500.webp 1500w" sizes="112vw"><img id="heroImg" src="images/hero-puddle-sky-1500.jpg" srcset="images/hero-puddle-sky-800.jpg 800w, images/hero-puddle-sky-1500.jpg 1500w" sizes="112vw" width="1500" height="2000" fetchpriority="high" decoding="async" alt="街路樹と電柱、雲が写り込んだ路上の水たまり"></picture>
+    </div>
+    <div class="stage-copy" id="stageCopy">
+      <p class="kicker">写真</p>
+      <h1 class="headline"><em>空は、</em><em>足もとにもある。</em></h1>
+    </div>
+    <p class="hero-note" id="heroNote">
+      これは、水たまりです。
+      <span>そのまま、上下だけ入れ替えました</span>
+    </p>
+    <div class="scroll-hint">スクロール</div>
+  </div>
+</header>
+
+<section class="statement">
+  <p>空を撮っているつもりはありませんでした。けれど並べてみたら、ほとんどが空でした。見上げた空と、水たまりに落ちた空。どちらも同じ日の、同じ光です。</p>
+  <p>しゃがむと、街は少しだけ静かになります。だいたいはその高さで撮っています。</p>
+</section>
+
+<main class="works" id="works">
+
+  <figure class="plate plate--full">
+    <div class="frame"><picture><source type="image/webp" srcset="images/densen-arc-800.webp 800w, images/densen-arc-1600.webp 1600w, images/densen-arc-2200.webp 2200w" sizes="100vw"><img src="images/densen-arc-2200.jpg" srcset="images/densen-arc-800.jpg 800w, images/densen-arc-1600.jpg 1600w, images/densen-arc-2200.jpg 2200w" sizes="100vw" width="2200" height="734" loading="lazy" decoding="async" alt="高架の上から見た冬の街。電線が空に弧を描いている"></picture></div>
+    <figcaption class="cap"><h2>電線の弧</h2><p>歩道橋の上、午後3時</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--right">
+    <div class="frame"><picture><source type="image/webp" srcset="images/ring-sunset-800.webp 800w, images/ring-sunset-1200.webp 1200w" sizes="(max-width:820px) 100vw, 64vw"><img src="images/ring-sunset-1200.jpg" srcset="images/ring-sunset-800.jpg 800w, images/ring-sunset-1200.jpg 1200w" sizes="(max-width:820px) 100vw, 64vw" width="1200" height="1600" loading="lazy" decoding="async" alt="アスファルトに立てた指輪の向こうに沈む夕日"></picture></div>
+    <figcaption class="cap"><h2>指輪を置いて、日が沈むのを待つ</h2><p>地上0センチ</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--left">
+    <div class="frame"><picture><source type="image/webp" srcset="images/grass-sun-800.webp 800w, images/grass-sun-1200.webp 1200w" sizes="(max-width:820px) 100vw, 54vw"><img src="images/grass-sun-1200.jpg" srcset="images/grass-sun-800.jpg 800w, images/grass-sun-1200.jpg 1200w" sizes="(max-width:820px) 100vw, 54vw" width="1200" height="1600" loading="lazy" decoding="async" alt="草の葉と柵の隙間から見上げた太陽"></picture></div>
+    <figcaption class="cap"><h2>草の丈で見る太陽</h2><p>寝転がると、こう見える</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--center">
+    <div class="frame"><picture><source type="image/webp" srcset="images/rain-splash-800.webp 800w, images/rain-splash-1200.webp 1200w" sizes="(max-width:820px) 100vw, 46vw"><img src="images/rain-splash-1200.jpg" srcset="images/rain-splash-800.jpg 800w, images/rain-splash-1200.jpg 1200w" sizes="(max-width:820px) 100vw, 46vw" width="1200" height="1600" loading="lazy" decoding="async" alt="雨粒が跳ねる水たまりと、濡れた通路"></picture></div>
+    <figcaption class="cap"><h2>跳ねる音を、止めてみる</h2><p>雨宿りの最中に</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--full">
+    <div class="frame"><picture><source type="image/webp" srcset="images/lantern-forest-800.webp 800w, images/lantern-forest-1600.webp 1600w, images/lantern-forest-2200.webp 2200w" sizes="100vw"><img src="images/lantern-forest-2200.jpg" srcset="images/lantern-forest-800.jpg 800w, images/lantern-forest-1600.jpg 1600w, images/lantern-forest-2200.jpg 2200w" sizes="100vw" width="2200" height="772" loading="lazy" decoding="async" alt="和紙の灯籠が立ち並び、金の龍が描かれた球体が水面に映る夜"></picture></div>
+    <figcaption class="cap"><h2>灯りの林</h2><p>暗くなるのを待った30分</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--right">
+    <div class="frame"><picture><source type="image/webp" srcset="images/evening-layers-800.webp 800w, images/evening-layers-960.webp 960w" sizes="(max-width:820px) 100vw, 64vw"><img src="images/evening-layers-960.jpg" srcset="images/evening-layers-800.jpg 800w, images/evening-layers-960.jpg 960w" sizes="(max-width:820px) 100vw, 64vw" width="960" height="1280" loading="lazy" decoding="async" alt="桃色と灰色が層になった夕方の空"></picture></div>
+    <figcaption class="cap"><h2>夕方は、毎日ちがう</h2><p>同じ場所で撮り続けている一枚</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--left">
+    <div class="frame"><picture><source type="image/webp" srcset="images/above-clouds-800.webp 800w, images/above-clouds-1600.webp 1600w" sizes="(max-width:820px) 100vw, 54vw"><img src="images/above-clouds-1600.jpg" srcset="images/above-clouds-800.jpg 800w, images/above-clouds-1600.jpg 1600w" sizes="(max-width:820px) 100vw, 54vw" width="1600" height="1200" loading="lazy" decoding="async" alt="雲海の上、夜明け前の山並みと針葉樹のシルエット"></picture></div>
+    <figcaption class="cap"><h2>雲の上で、夜明けを待つ</h2><p>日の出の40分前</p></figcaption>
+  </figure>
+
+  <figure class="plate plate--full">
+    <div class="frame"><picture><source type="image/webp" srcset="images/burning-clouds-800.webp 800w, images/burning-clouds-1600.webp 1600w" sizes="100vw"><img src="images/burning-clouds-1600.jpg" srcset="images/burning-clouds-800.jpg 800w, images/burning-clouds-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="橙色に燃えるように染まった一面の夕焼け雲"></picture></div>
+    <figcaption class="cap"><h2>燃えている、ように見えるだけ</h2><p>帰り道、自転車を降りて</p></figcaption>
+  </figure>
+
+</main>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <p class="about-lede">仕事は写真ではありません。だから、撮りたいものだけを撮っています。空と、空が映ったもの。</p>
+    <dl class="facts">
+      <div><dt>撮る人</dt><dd>鈴木康裕<br>東京・在住</dd></div>
+      <div><dt>使うもの</dt><dd>iPhone のみ<br>三脚は持ちません</dd></div>
+      <div><dt>撮る時間</dt><dd>日の出の前と、<br>日が沈むあいだの30分</dd></div>
+      <div><dt>撮る高さ</dt><dd>しゃがんだ目線、<br>ときどき地面すれすれ</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>撮ってほしいものが<br>あれば、教えてください。</h2>
+  <p>街の風景、お店や商品、屋外でのポートレート。撮る場所と、撮りたい時間帯だけ書いてもらえれば返信します。</p>
+  <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+  <div class="foot">
+    <span>鈴木康裕 写真</span>
+    <span>すべて iPhone で撮影</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch  = matchMedia('(hover: none)').matches;
+
+  /* ---- 1. 慣性スクロール（デスクトップのみ / 実スクロールを補間する方式） ---- */
+  if(!reduce && !touch){
+    var target = window.scrollY, current = target, self = false;
+    var max = function(){ return document.body.scrollHeight - innerHeight; };
+    addEventListener('wheel', function(e){
+      e.preventDefault();
+      target = Math.max(0, Math.min(max(), target + e.deltaY));
+    }, {passive:false});
+    addEventListener('keydown', function(e){
+      var k = {PageDown:innerHeight*.9, PageUp:-innerHeight*.9, ArrowDown:120, ArrowUp:-120, ' ':innerHeight*.9}[e.key];
+      if(k){ target = Math.max(0, Math.min(max(), target + k)); }
+    });
+    addEventListener('scroll', function(){ if(!self) target = window.scrollY; });
+    (function loop(){
+      current += (target - current) * 0.09;
+      if(Math.abs(target - current) < 0.4) current = target;
+      self = true; scrollTo(0, current);
+      requestAnimationFrame(function(){ self = false; });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---- 2. スクロール連動：ヒーローの回転 + パララックス + 進捗線 ---- */
+  var hero = document.querySelector('.hero'),
+      media = document.getElementById('stageMedia'),
+      img   = document.getElementById('heroImg'),
+      copy  = document.getElementById('stageCopy'),
+      note  = document.getElementById('heroNote'),
+      rule  = document.getElementById('rule'),
+      figs  = [].slice.call(document.querySelectorAll('.frame img'));
+
+  var clamp = function(v,a,b){ return v<a?a:v>b?b:v; };
+
+  function frame(){
+    var y = window.scrollY;
+
+    // 進捗線
+    rule.style.width = (y / (document.body.scrollHeight - innerHeight) * 100) + '%';
+
+    // ヒーロー：スクロール量に応じて 180° → 0° に戻す
+    var p = clamp(y / (hero.offsetHeight - innerHeight), 0, 1);
+    if(reduce){
+      img.style.transform = 'rotate(0deg)';
+      copy.style.opacity = 0; note.style.opacity = 1; note.style.transform = 'none';
+    }else{
+      img.style.transform = 'rotate(' + (180 * (1 - p)) + 'deg) scale(' + (1 + p*0.06) + ')';
+      copy.style.opacity   = clamp(1 - p/0.45, 0, 1);
+      copy.style.transform = 'translateY(' + (-p*40) + 'px)';
+      var q = clamp((p - 0.62) / 0.3, 0, 1);
+      note.style.opacity   = q;
+      note.style.transform = 'translateY(' + (14 - 14*q) + 'px)';
+    }
+    media.style.transform = 'translateY(' + (y * 0.12) + 'px)';
+
+    // 各写真のパララックス（画面中央からのズレで押し引き）
+    if(!reduce){
+      for(var i=0;i<figs.length;i++){
+        var el = figs[i], r = el.parentNode.getBoundingClientRect();
+        if(r.bottom < -200 || r.top > innerHeight + 200) continue;
+        var d = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+        el.style.transform = 'translateY(' + (d * -26) + 'px) scale(1.09)';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---- 3. 表示されたら現れる ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -14% 0px'});
+  document.querySelectorAll('.plate').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
