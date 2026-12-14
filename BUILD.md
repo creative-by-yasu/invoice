@@ -2,23 +2,24 @@
 
 このリポジトリの公開ファイルは `index.html`（1ファイル完結・自己完結）です。
 `index.html` は最小化された自動生成物なので、**直接は編集しません**。
-編集は `src/app.jsx`（このReactソース）を直して、再ビルドします。
+編集は `app.jsx`（このReactソース）を直して、再ビルドします。
 
-## 構成
-- `index.html` … 公開される本体（src/app.jsx をビルドしたもの）。GitHub Pagesが配信。
-- `src/app.jsx` … 編集元のReactソース（人が編集するのはこちら）。
-- `src/BUILD.md` … この手順書。
+## 構成（すべてリポジトリ直下）
+- `index.html` … 公開される本体（app.jsx をビルドしたもの）。GitHub Pagesが配信。
+- `app.jsx` … 編集元のReactソース（人が編集するのはこちら）。
+- `BUILD.md` … この手順書。
+- `README.md` … リポジトリの説明。
 
 ## 公開URL
 https://creative-by-yasu.github.io/invoice/
 
 ## ビルド方法（React → 単一HTML）
-Node環境で:
+リポジトリの外に作業用フォルダを作り、Node環境で:
 ```
 mkdir build && cd build && npm init -y
 npm install react@18 react-dom@18 lucide-react
 npm install --save-dev esbuild
-# app.jsx を build/src/ に置く
+# リポジトリ直下の app.jsx を build/src/app.jsx としてコピーする
 npx esbuild src/app.jsx --bundle --minify --format=iife --jsx=automatic \
   --define:process.env.NODE_ENV='"production"' --outfile=dist/bundle.js
 ```
@@ -36,7 +37,7 @@ npx esbuild src/app.jsx --bundle --minify --format=iife --jsx=automatic \
 ```
 
 ## 反映方法
-`index.html` をこのリポジトリのルートに上書きアップロード（Commit）すれば、
+直した `app.jsx` と、ビルドした `index.html` の両方をこのリポジトリのルートに上書きアップロード（Commit）すれば、
 1〜2分後に公開URLへ自動反映されます。
 
 ## 設計メモ（セキュリティ）
